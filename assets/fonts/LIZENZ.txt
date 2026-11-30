@@ -1,0 +1,20 @@
+Schriften im Redesign
+=====================
+
+Gambetta (Überschriften)
+  Quelle: fontshare.com (Indian Type Foundry)
+  Lizenz: ITF Free Font License – kostenlos, auch kommerziell und als Webfont.
+  Vollständiger Text: Gambetta-Lizenz-FFL.txt
+
+Euclid Circular A (Fließtext, laut Moodboard)
+  Quelle: Swiss Typefaces – kostenpflichtig.
+  Die Dateien stammen aus der lokalen Schriftensammlung. Vor der Veröffentlichung
+  prüfen, ob eine Web-Lizenz vorhanden ist. Sonst ersetzen (z. B. durch eine
+  freie Alternative wie "General Sans" oder "Satoshi" von fontshare.com).
+
+Cabin (Ersatzschrift)
+  Google Fonts, SIL Open Font License – frei nutzbar.
+
+GT Alpina (Moodboard) wird NICHT verwendet: Die vorhandene Trial-Version enthält
+keine Umlaute/Akzente und darf nicht veröffentlicht werden. Mit gekaufter
+Web-Lizenz kann sie Gambetta in css/style.css (--serif) ersetzen.
