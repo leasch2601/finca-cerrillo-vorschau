@@ -22,8 +22,6 @@ Das Skript schreibt sie in alle Seiten (zwischen die `<!--@header-->`-Markierung
 
 ## Vor dem Veröffentlichen
 - Schriften: siehe `assets/fonts/LIZENZ.txt` (Euclid-Web-Lizenz prüfen).
-- 7 Pferdefotos (Carabobeño, Pirata, Goyesco, Fandango, Dark, Caramelo, Nacar)
-  werden noch direkt von finca-cerrillo.de geladen – vorher lokal speichern.
 - Formulare öffnen das E-Mail-Programm (mailto). Für echtes Absenden einen
   Formular-Dienst anbinden (z. B. Netlify Forms).
 - Telefonnummer Gabriela: auf der alten Seite steht sie unterschiedlich
