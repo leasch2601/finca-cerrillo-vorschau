@@ -445,7 +445,6 @@
   const mouse = { x: vw / 2, y: vh / 2 };
   let cursor = null;
   const cpos = { x: mouse.x, y: mouse.y };
-  const hover = { box: $('.hover-reveal'), list: $('[data-hover-list]'), x: 0, y: 0, vx: 0 };
 
   if (fine) {
     addEventListener('pointermove', (e) => {
@@ -480,19 +479,6 @@
       el.addEventListener('pointerleave', () => (el.style.transform = ''));
     });
 
-    if (hover.box && hover.list) {
-      const imgs = $$('img', hover.box);
-      $$('[data-hover-index]').forEach((row) => {
-        row.addEventListener('pointerenter', () => {
-          const i = +row.dataset.hoverIndex;
-          imgs.forEach((im, k) => im.classList.toggle('is-active', k === i));
-          hover.box.classList.add('is-visible');
-        });
-      });
-      hover.list.addEventListener('pointerleave', () => hover.box.classList.remove('is-visible'));
-      hover.x = mouse.x;
-      hover.y = mouse.y;
-    }
   }
 
   function pointerTick(scrolled) {
@@ -502,18 +488,6 @@
       cpos.y = lerp(cpos.y, mouse.y, 0.2);
       cursor.style.setProperty('--x', `${cpos.x.toFixed(1)}px`);
       cursor.style.setProperty('--y', `${cpos.y.toFixed(1)}px`);
-    }
-    if (hover.box && hover.box.classList.contains('is-visible')) {
-      if (scrolled) {
-        const r = hover.list.getBoundingClientRect();
-        if (mouse.y < r.top || mouse.y > r.bottom) hover.box.classList.remove('is-visible');
-      }
-      const nx = lerp(hover.x, mouse.x, 0.12);
-      hover.vx = lerp(hover.vx, nx - hover.x, 0.2);
-      hover.x = nx;
-      hover.y = lerp(hover.y, mouse.y, 0.12);
-      const rot = clamp(hover.vx * 0.9, -14, 14);
-      hover.box.style.transform = `translate3d(${hover.x.toFixed(1)}px,${hover.y.toFixed(1)}px,0) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg)`;
     }
   }
 

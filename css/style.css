@@ -335,22 +335,30 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .offer {
   position: relative; display: grid; grid-template-columns: 4.5rem 1fr minmax(0, 22rem) 4.5rem; align-items: center; gap: var(--gutter);
   padding-block: clamp(20px, 2.6vw, 44px); border-top: 1px solid var(--line);
+ isolation: isolate;
 }
-.offer::before { content: ""; position: absolute; inset: 0; background: var(--sand); transform: scaleY(0); transform-origin: bottom; transition: transform .7s var(--ease); z-index: -1; }
-.offer:hover::before { transform: scaleY(1); }
-.offer__num { font: italic 300 1.1rem/1 var(--serif); color: var(--red); }
-.offer__title { font: 300 clamp(2.4rem, 6vw, 6.8rem)/1 var(--serif); letter-spacing: -.04em; transition: transform .8s var(--ease), color .5s; }
-.offer:hover .offer__title { transform: translateX(1.6vw); color: var(--red); font-style: italic; }
-.offer__desc { font-size: .98rem; color: var(--muted); }
+.offer__num { font: italic 300 1.1rem/1 var(--serif); color: var(--red); transition: color .5s; }
+.offer__title { font: 300 clamp(2.4rem, 6vw, 6.8rem)/1 var(--serif); letter-spacing: -.04em; transition: transform .9s var(--ease), color .5s; }
+.offer__desc { font-size: .98rem; color: var(--muted); transition: color .5s; }
 .offer__arrow { justify-self: end; width: clamp(44px, 4vw, 64px); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background .5s, color .5s, transform .8s var(--ease), border-color .5s; }
 .offer__arrow svg { width: 40%; height: 40%; }
-.offer:hover .offer__arrow { background: var(--red); color: var(--cream); border-color: var(--red); transform: rotate(45deg); }
 .offer__thumb { display: none; }
 
-.hover-reveal { position: fixed; left: 0; top: 0; z-index: 30; width: clamp(220px, 19vw, 340px); aspect-ratio: 3 / 4; pointer-events: none; overflow: hidden; border-radius: 1000px 1000px 0 0; opacity: 0; transform: translate3d(-50%, -50%, 0) scale(.6); transition: opacity .45s var(--ease), scale .6s var(--ease); }
-.hover-reveal.is-visible { opacity: 1; }
-.hover-reveal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.25); transition: opacity .5s var(--ease), transform 1s var(--ease); }
-.hover-reveal img.is-active { opacity: 1; transform: scale(1); }
+/* Hintergrundbild im Streifen beim Darüberfahren (nur Deckkraft & transform) */
+.offer__bg { position: absolute; z-index: -1; inset: 0 calc(var(--pad) * -1); overflow: hidden; opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
+.offer__bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); transition: transform 1.4s var(--ease); }
+.offer__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 10, 4, .68) 0%, rgba(20, 10, 4, .48) 55%, rgba(20, 10, 4, .3) 100%); }
+@media (hover: hover) {
+  .offer:hover, .offer:focus-visible { border-top-color: transparent; }
+  .offer:hover + .offer, .offer:focus-visible + .offer { border-top-color: transparent; }
+  .offer:hover .offer__bg, .offer:focus-visible .offer__bg { opacity: 1; }
+  .offer:hover .offer__bg img, .offer:focus-visible .offer__bg img { transform: scale(1); }
+  .offer:hover .offer__title, .offer:focus-visible .offer__title { color: var(--cream); transform: translateX(1.2vw); }
+  .offer:hover .offer__num, .offer:hover .offer__desc, .offer:focus-visible .offer__num, .offer:focus-visible .offer__desc { color: rgba(252, 250, 242, .85); }
+  .offer:hover .offer__arrow, .offer:focus-visible .offer__arrow { background: var(--cream); color: var(--brown); border-color: var(--cream); transform: rotate(45deg); }
+}
+.offers__list:has(.offer:last-child:hover) { border-bottom-color: transparent; }
+.offer:focus-visible { outline: none; }
 
 /* ---------- Pferde horizontal ---------- */
 .hscroll { position: relative; background: var(--brown); color: var(--cream); }
@@ -738,7 +746,7 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
   .offer__thumb img { width: 100%; height: 100%; object-fit: cover; }
   .offer { grid-template-columns: 64px 1fr 44px; }
   .offer__num { display: none; }
-  .hover-reveal { display: none; }
+  .offer__bg { display: none; }
 
   .hscroll { height: auto !important; }
   .hscroll__sticky { position: static; height: auto; padding-block: 96px 72px; }
