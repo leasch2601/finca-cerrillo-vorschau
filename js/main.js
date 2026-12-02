@@ -267,9 +267,10 @@
     const { f, W } = H;
     const Hh = H.Hh;
     const n = (v) => v.toFixed(2);
-    const e = easeIO(clamp(p / 0.72));
-    // Ablauf: zuerst öffnen sich die Wörter wie ein Vorhang, kurz danach wächst der Bogen
-    const ea = clamp((e - 0.08) / 0.92);
+    const e = easeIO(clamp(p / 0.7));
+    // Der Bogen wächst sofort und schiebt sich über die Überschrift,
+    // die Wörter weichen dahinter langsamer zur Seite aus
+    const ea = e;
     // Bogen: wächst gleichmäßig, wandert zur Mitte, Rundung verschwindet oben aus dem Bild
     const sc = lerp(1, H.sEnd, ea);
     const L = lerp(f.l + f.w / 2, W / 2, ea) - (f.w * sc) / 2;
@@ -294,15 +295,15 @@
       el.style.visibility = o > 0 ? '' : 'hidden';
     };
     H.quick.forEach((el) => hide(el, q));
-    if (H.shade) H.shade.style.opacity = clamp((p - 0.36) / 0.28).toFixed(3);
+    if (H.shade) H.shade.style.opacity = clamp((p - 0.3) / 0.3).toFixed(3);
     // Die Wörter weichen dem wachsenden Bogen nach außen aus – wie ein Tor, das sich öffnet
-    const t = clamp(e / 0.2);
+    const t = clamp(e / 0.45);
     const te = t * t * (3 - 2 * t);
-    const wo = 1 - clamp((t - 0.35) / 0.6);
+    const wo = 1 - clamp((t - 0.3) / 0.7);
     H.words.forEach((w, i) => {
       const dx = H.wordX[i] || 0;
       // jede Seite bewegt sich als Block: „Reiten,“ | „wo das“ und „Meer“ | „beginnt.“
-      const push = Math.sign(dx || 1) * W * 0.3;
+      const push = Math.sign(dx || 1) * W * 0.24;
       w.style.transform = `translate3d(${n(push * te)}px,${n(-Hh * 0.04 * te)}px,0)`;
       w.style.opacity = wo.toFixed(3);
     });
@@ -320,7 +321,7 @@
       }
     }));
     // „Willkommen“ erscheint, sobald der Bogen fast den ganzen Bildschirm füllt
-    const wv = clamp((p - 0.48) / 0.22);
+    const wv = clamp((p - 0.4) / 0.22);
     H.welcome.style.opacity = wv.toFixed(3);
     H.welcome.style.transform = `translate3d(0,${((1 - easeOut(wv)) * 48).toFixed(1)}px,0)`;
     H.welcome.classList.toggle('is-on', wv > 0.6);
