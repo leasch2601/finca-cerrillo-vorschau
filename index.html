@@ -106,27 +106,35 @@
     </div>
   </section>
 
-  <!-- (01) Willkommen -->
-  <section class="section intro" id="willkommen">
-    <div class="wrap">
-      <div class="intro__head">
+  <!-- (01) Willkommen: wie eine Magazin-Doppelseite -->
+  <section class="section welcome" id="willkommen">
+    <div class="wrap welcome__grid">
+      <div class="welcome__media">
+        <figure class="welcome__arch media arch" data-reveal data-cursor="Ausritt">
+          <div class="media__inner" data-speed="0.08"><img decoding="async" src="assets/img/ayore-sunset.jpg" alt="Ayore mit Reiterin im Abendlicht zwischen Pinien" loading="lazy"></div>
+        </figure>
+        <figure class="welcome__polaroid" data-speed="-0.07">
+          <div class="welcome__polaroid-in" data-reveal style="--d:.25s">
+            <img decoding="async" src="assets/img/cruzcampo-forest.jpg" alt="Cruzcampo mit Reiterin im Pinienwald" loading="lazy">
+            <figcaption>Cruzcampo im Pinienwald</figcaption>
+          </div>
+        </figure>
+      </div>
+
+      <div class="welcome__text">
         <p class="eyebrow eyebrow--line" data-reveal><span class="num">(01)</span> Willkommen</p>
-        <p class="eyebrow" data-reveal>Pia, Gabriela &amp; Uli</p>
-      </div>
-      <div class="grid">
-        <p class="lead lead--xl intro__lead" data-scrub>Bei uns in Andalusien findest du all das, was das Pferdeherz begehrt: Ausritte entlang der Costa de la Luz, Dressurunterricht und Entspannung in der Sonne Spaniens.</p>
-      </div>
-      <div class="grid intro__row">
-        <div class="intro__img media arch reveal-img" data-cursor="Ausritt">
-          <div class="media__inner" data-speed="0.1"><img decoding="async" src="assets/img/ayore-sunset.jpg" alt="Reiterin auf einem Schimmel im Abendlicht zwischen Pinien" loading="lazy"></div>
-        </div>
-        <div class="intro__img2 media rounded reveal-img" style="--d:.15s">
-          <div class="media__inner" data-speed="0.06"><img decoding="async" src="assets/img/cruzcampo-forest.jpg" alt="Cruzcampo mit Reiterin im Pinienwald" loading="lazy"></div>
-        </div>
-        <div class="intro__text body-text" data-reveal>
+        <h2 class="welcome__lead" data-split>Bei uns in Andalusien findest du all das, was das <em>Pferdeherz</em> begehrt:</h2>
+        <p class="welcome__sub" data-reveal>Ausritte entlang der Costa de la Luz, Dressurunterricht und Entspannung in der Sonne Spaniens.</p>
+        <div class="welcome__letter body-text" data-reveal style="--d:.1s">
           <p>Wir sind Pia, Gabriela und Uli und haben uns den Traum eines Reiterhofes in Spanien mit unseren Pferden erfüllt.</p>
           <p>Hier erwarten dich nicht nur Strandausritte entlang der Costa de la Luz, sondern auch Dressurunterricht auf unseren andalusischen Pferden – und das Wichtigste: eine herzliche, familiäre Atmosphäre.</p>
-          <a class="link-line" href="ueber-uns.html">Lerne uns kennen <svg class="ico"><use href="#i-arrow-right"/></svg></a>
+        </div>
+        <div class="welcome__sign" data-reveal style="--d:.2s">
+          <div>
+            <span class="eyebrow">Herzlich willkommen</span>
+            <span class="welcome__names">Pia, Gabriela &amp; Uli</span>
+          </div>
+          <a class="btn magnetic" href="ueber-uns.html"><span>Lerne uns kennen</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
         </div>
       </div>
     </div>
