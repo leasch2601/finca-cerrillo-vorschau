@@ -218,24 +218,14 @@
       frame: $('.hero__frame', hero),
       video: $('video', hero),
       shade: $('.hero__shade', hero),
-      lines: $$('.hero__title .l', hero),
+      title: $('.hero__title', hero),
       welcome: $('.hero__welcome', hero),
       fades: $$('.hero__meta, .hero__bottom', hero),
       quick: $$('.hero__outline', hero),
-      inside: $('.hero__inside', hero),
-      linesIn: [],
       top: 0, dist: 1, W: 0, Hh: 0, f: null, lastP: -1,
     };
     if (H.video) {
       new IntersectionObserver(([e]) => (e.isIntersecting ? H.video.play().catch(() => {}) : H.video.pause())).observe(hero);
-    }
-    // Kopie des Titels im Bogen (hell über dem Video), läuft synchron mit dem Original
-    if (H.inside) {
-      const copy = $('.hero__title', hero).cloneNode(true);
-      copy.removeAttribute('aria-label');
-      copy.setAttribute('aria-hidden', 'true');
-      H.inside.append(copy);
-      H.linesIn = $$('.l', copy);
     }
   }
 
@@ -258,10 +248,6 @@
     if (H.video) {
       H.video.style.width = `${H.W}px`;
       H.video.style.height = `${H.Hh}px`;
-    }
-    if (H.inside) {
-      H.inside.style.width = `${H.W}px`;
-      H.inside.style.height = `${H.Hh}px`;
     }
     H.lastP = -1;
   }
@@ -291,22 +277,20 @@
       const cyv = lerp((vy0 + vy1) / 2, Hh / 2, e);
       H.video.style.transform = `translate3d(${n((cx - (k * W) / 2 - L) / sc)}px,${n((cyv - (k * Hh) / 2 - T) / sc)}px,0) scale(${(k / sc).toFixed(5)})`;
     }
-    // Titel im Bogen, Siegel und Rahmen verschwinden gleich zu Beginn ganz
-    // (danach kosten sie beim Scrollen nichts mehr)
+    // Der Rahmen-Bogen verschwindet gleich zu Beginn ganz
+    // (danach kostet er beim Scrollen nichts mehr)
     const q = 1 - clamp(e / 0.16);
     const hide = (el, o) => {
       el.style.opacity = o.toFixed(3);
       el.style.visibility = o > 0 ? '' : 'hidden';
     };
-    if (H.inside) {
-      hide(H.inside, q);
-      if (q > 0) H.inside.style.transform = `translate3d(${n(-L / sc)}px,${n(-T / sc)}px,0) scale(${(1 / sc).toFixed(5)})`;
-    }
     H.quick.forEach((el) => hide(el, q));
     if (H.shade) H.shade.style.opacity = clamp((p - 0.45) / 0.3).toFixed(3);
-    const shift = e * W * 0.22;
-    const tf = [`translate3d(${(-shift).toFixed(1)}px,0,0)`, `translate3d(${(shift * 0.6).toFixed(1)}px,0,0)`, `translate3d(${(-shift * 0.4).toFixed(1)}px,0,0)`];
-    [H.lines, H.linesIn].forEach((set) => set.forEach((el, i) => (el.style.transform = tf[i] || '')));
+    // Überschrift gleitet nach oben weg und blendet aus
+    if (H.title) {
+      H.title.style.transform = `translate3d(0,${n(-e * Hh * 0.22)}px,0)`;
+      hide(H.title, 1 - clamp(e * 2.2));
+    }
     const fade = 1 - clamp(e * 2.4);
     H.fades.forEach((el) => hide(el, fade));
     const wv = clamp((p - 0.66) / 0.24);

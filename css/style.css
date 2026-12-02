@@ -267,28 +267,28 @@ body::after {
 .hero { position: relative; height: 270vh; height: 270svh; }
 .hero__sticky {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
-  /* Bogen: Breite, Oberkante, Höhe */
-  --fw: clamp(280px, 27vw, 500px); --ft: calc(var(--header-h) + 5vh); --fh: calc(100vh - var(--header-h) - 5vh - 13vh);
+  /* Titelgröße und Bogen (Breite, Oberkante, Höhe bis zum unteren Rand) */
+  --tf: clamp(3rem, 7vw, 8.4rem);
+  --tt: calc(var(--header-h) + 6vh);
+  --fw: clamp(300px, 31vw, 560px);
+  --ft: calc(var(--tt) + var(--tf) * 1.84 + 5vh);
+  --fh: calc(100svh - var(--ft));
 }
 .hero__meta { position: absolute; z-index: 2; top: calc(var(--header-h) + 3vh); font: 500 .7rem/1.5 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
 .hero__meta--l { left: var(--pad); }
 .hero__meta--r { right: var(--pad); text-align: right; }
 .hero__title {
-  position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: 52%;
-  transform: translateY(-50%);
-  font: 300 clamp(4.2rem, 12.6vw, 16rem)/.83 var(--serif); letter-spacing: -.055em; color: var(--brown);
+  position: absolute; z-index: 2; left: var(--pad); right: var(--pad); top: var(--tt);
+  font: 300 var(--tf)/.92 var(--serif); letter-spacing: -.045em; color: var(--brown); text-align: center;
+  will-change: transform, opacity;
 }
-.hero__title .l { display: block; will-change: transform; }
-.hero__title .l2 { text-align: right; padding-right: 8.5vw; font-style: italic; color: var(--red); }
-.hero__title .l3 { padding-left: 15vw; }
+.hero__title .l { display: block; }
+.hero__title em { font-style: italic; color: var(--red); }
 .hero__frame { position: absolute; visibility: hidden; pointer-events: none; left: calc(50% - var(--fw) / 2); top: var(--ft); width: var(--fw); height: var(--fh); }
 /* feiner Rahmen-Bogen wie eine Türeinfassung */
 .hero__outline { position: absolute; z-index: 2; pointer-events: none; left: calc(50% - var(--fw) / 2 - 16px); top: calc(var(--ft) - 16px); width: calc(var(--fw) + 32px); height: calc(var(--fh) + 16px); border: 1px solid rgba(205, 36, 28, .55); border-bottom: 0; border-radius: 1000px 1000px 0 0; }
 .js .hero__outline { opacity: 0; transform: scale(.96); transform-origin: 50% 100%; transition: opacity 1.4s ease .9s, transform 1.8s var(--ease) .9s; }
 .is-ready .hero__outline { opacity: 1; transform: none; }
-/* Titel innerhalb des Bogens: hell über dem Video */
-.hero__inside { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; pointer-events: none; }
-.hero__inside .hero__title, .hero__inside .hero__title .l2 { color: var(--cream); }
 .hero__intro { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .js .hero__intro { opacity: 0; transform: translate3d(0, 16vh, 0); transition: transform 1.7s var(--ease) .15s, opacity 1s ease .15s; }
 .is-ready .hero__intro { opacity: 1; transform: none; }
@@ -300,7 +300,6 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .hero__welcome { position: absolute; z-index: 4; left: var(--pad); right: var(--pad); bottom: clamp(28px, 7vh, 80px); color: var(--cream); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; opacity: 0; pointer-events: none; }
 .hero__welcome.is-on { pointer-events: auto; }
 .hero__welcome, .hero__meta, .hero__bottom, .hero__outline { will-change: transform, opacity; }
-.hero__inside .l { will-change: auto; }
 .hero__welcome h2 { grid-column: 1 / span 8; font: 300 clamp(2.6rem, 6.4vw, 7rem)/.92 var(--serif); letter-spacing: -.04em; }
 .hero__welcome h2 em { font-style: italic; }
 .hero__welcome-side { grid-column: 9 / span 4; }
@@ -744,13 +743,10 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
   .brand svg { height: 17px; }
 
   .hero { height: 230vh; height: 230svh; }
-  .hero__title { top: calc(var(--header-h) + 13vh); transform: none; font-size: 17.5vw; }
-  .hero__title .l2 { padding-right: 2vw; }
-  .hero__title .l3 { padding-left: 6vw; }
-  .hero__meta--r { display: none; }
-  .hero__sticky { --fw: 60vw; --fh: 46vh; --ft: 39vh; }
+  .hero__meta { display: none; }
+  .hero__sticky { --tf: 12vw; --tt: calc(var(--header-h) + 5vh); --fw: 74vw; }
     .hero__note { display: none; }
-  .hero__bottom { justify-content: flex-end; }
+  .hero__bottom { display: none; }
   .hero__welcome { grid-template-columns: 1fr; row-gap: 1.2rem; }
   .hero__welcome h2, .hero__welcome-side { grid-column: 1 / -1; }
   .seal { width: 92px; }
