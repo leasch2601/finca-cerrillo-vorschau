@@ -306,18 +306,25 @@
     last: -1,
   }));
 
+  /* Der Block ist nur so hoch wie sein Inhalt und bleibt beim Querscrollen
+     mittig im Bildschirm stehen. */
   function hscrollMeasure() {
     hscrolls.forEach((h) => {
+      const st = $('.hscroll__sticky', h.sec);
       h.track.style.transform = '';
       h.last = -1;
       if (vw <= 900 || reduce) {
         h.sec.style.height = '';
+        st.style.top = '';
         h.dist = 0;
         return;
       }
       h.dist = Math.max(0, h.track.scrollWidth - vw);
-      h.sec.style.height = `${h.dist + vh}px`;
-      h.top = absTop(h.sec);
+      const boxH = st.offsetHeight;
+      const off = Math.max(0, (vh - boxH) / 2);
+      st.style.top = `${off}px`;
+      h.sec.style.height = `${h.dist + boxH}px`;
+      h.top = absTop(h.sec) - off;
     });
   }
 
