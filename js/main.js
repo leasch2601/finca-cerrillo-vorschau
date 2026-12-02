@@ -219,8 +219,12 @@
       video: $('video', hero),
       shade: $('.hero__shade', hero),
       title: $('.hero__title', hero),
+      words: $$('.hero__title .w', hero),
+      wordX: [],
+      sideL: $$('.hero__meta--l, .hero__note', hero),
+      sideR: $$('.hero__meta--r, .scroll-hint', hero),
       welcome: $('.hero__welcome', hero),
-      fades: $$('.hero__meta, .hero__bottom', hero),
+      fades: [],
       quick: $$('.hero__outline', hero),
       top: 0, dist: 1, W: 0, Hh: 0, f: null, lastP: -1,
     };
@@ -237,6 +241,9 @@
     H.dist = Math.max(1, hero.offsetHeight - vh);
     H.W = H.sticky.clientWidth;
     H.Hh = H.sticky.clientHeight;
+    // Abstand jedes Wortes zur Bildschirmmitte (bestimmt, wohin es ausweicht)
+    const tl = H.title.offsetLeft;
+    H.wordX = H.words.map((w) => tl + w.offsetLeft + w.offsetWidth / 2 - H.W / 2);
     const fr = H.frame;
     const f = (H.f = { t: fr.offsetTop, l: fr.offsetLeft, w: fr.offsetWidth, h: fr.offsetHeight });
     H.k0 = Math.max(f.w / H.W, f.h / H.Hh) * 1.12;
@@ -261,10 +268,12 @@
     const Hh = H.Hh;
     const n = (v) => v.toFixed(2);
     const e = easeIO(clamp(p / 0.72));
+    // Ablauf: zuerst öffnen sich die Wörter wie ein Vorhang, kurz danach wächst der Bogen
+    const ea = clamp((e - 0.08) / 0.92);
     // Bogen: wächst gleichmäßig, wandert zur Mitte, Rundung verschwindet oben aus dem Bild
-    const sc = lerp(1, H.sEnd, e);
-    const L = lerp(f.l + f.w / 2, W / 2, e) - (f.w * sc) / 2;
-    const T = lerp(f.t + f.h, Hh + 40, e) - f.h * sc;
+    const sc = lerp(1, H.sEnd, ea);
+    const L = lerp(f.l + f.w / 2, W / 2, ea) - (f.w * sc) / 2;
+    const T = lerp(f.t + f.h, Hh + 40, ea) - f.h * sc;
     H.media.style.transform = `translate3d(${n(L)}px,${n(T)}px,0) scale(${sc.toFixed(5)})`;
     // Video: deckt immer den sichtbaren Teil des Bogens, Mittelpunkt und Zoom gleiten zum Vollbild
     if (H.video) {
@@ -272,9 +281,9 @@
       const vy0 = Math.max(0, T);
       const vx1 = Math.min(W, L + f.w * sc);
       const vy1 = Math.min(Hh, T + f.h * sc);
-      const k = Math.max(lerp(H.k0, 1, e), ((vx1 - vx0) / W) * 1.02, ((vy1 - vy0) / Hh) * 1.02);
-      const cx = lerp((vx0 + vx1) / 2, W / 2, e);
-      const cyv = lerp((vy0 + vy1) / 2, Hh / 2, e);
+      const k = Math.max(lerp(H.k0, 1, ea), ((vx1 - vx0) / W) * 1.02, ((vy1 - vy0) / Hh) * 1.02);
+      const cx = lerp((vx0 + vx1) / 2, W / 2, ea);
+      const cyv = lerp((vy0 + vy1) / 2, Hh / 2, ea);
       H.video.style.transform = `translate3d(${n((cx - (k * W) / 2 - L) / sc)}px,${n((cyv - (k * Hh) / 2 - T) / sc)}px,0) scale(${(k / sc).toFixed(5)})`;
     }
     // Der Rahmen-Bogen verschwindet gleich zu Beginn ganz
@@ -286,13 +295,30 @@
     };
     H.quick.forEach((el) => hide(el, q));
     if (H.shade) H.shade.style.opacity = clamp((p - 0.45) / 0.3).toFixed(3);
-    // Überschrift gleitet nach oben weg und blendet aus
-    if (H.title) {
-      H.title.style.transform = `translate3d(0,${n(-e * Hh * 0.22)}px,0)`;
-      hide(H.title, 1 - clamp(e * 2.2));
-    }
-    const fade = 1 - clamp(e * 2.4);
-    H.fades.forEach((el) => hide(el, fade));
+    // Die Wörter weichen dem wachsenden Bogen nach außen aus – wie ein Tor, das sich öffnet
+    const t = clamp(e / 0.2);
+    const te = t * t * (3 - 2 * t);
+    const wo = 1 - clamp((t - 0.35) / 0.6);
+    H.words.forEach((w, i) => {
+      const dx = H.wordX[i] || 0;
+      // jede Seite bewegt sich als Block: „Reiten,“ | „wo das“ und „Meer“ | „beginnt.“
+      const push = Math.sign(dx || 1) * W * 0.3;
+      w.style.transform = `translate3d(${n(push * te)}px,${n(-Hh * 0.04 * te)}px,0)`;
+      w.style.opacity = wo.toFixed(3);
+    });
+    if (H.title) H.title.style.visibility = wo > 0 ? '' : 'hidden';
+    // Ecktexte gleiten mit nach außen
+    // (die Einblend-Übergänge werden dabei abgeschaltet, sonst laufen sie hinterher)
+    const so = 1 - clamp(t * 1.4);
+    [[H.sideL, -60], [H.sideR, 60]].forEach(([set, dir]) => set.forEach((el) => {
+      if (te > 0) {
+        el.style.transition = 'none';
+        el.style.transform = `translate3d(${n(dir * te)}px,0,0)`;
+        hide(el, so);
+      } else {
+        el.style.transition = el.style.transform = el.style.opacity = el.style.visibility = '';
+      }
+    }));
     const wv = clamp((p - 0.66) / 0.24);
     H.welcome.style.opacity = wv.toFixed(3);
     H.welcome.style.transform = `translate3d(0,${((1 - easeOut(wv)) * 48).toFixed(1)}px,0)`;
