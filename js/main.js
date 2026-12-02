@@ -294,7 +294,7 @@
       el.style.visibility = o > 0 ? '' : 'hidden';
     };
     H.quick.forEach((el) => hide(el, q));
-    if (H.shade) H.shade.style.opacity = clamp((p - 0.45) / 0.3).toFixed(3);
+    if (H.shade) H.shade.style.opacity = clamp((p - 0.36) / 0.28).toFixed(3);
     // Die Wörter weichen dem wachsenden Bogen nach außen aus – wie ein Tor, das sich öffnet
     const t = clamp(e / 0.2);
     const te = t * t * (3 - 2 * t);
@@ -319,7 +319,8 @@
         el.style.transition = el.style.transform = el.style.opacity = el.style.visibility = '';
       }
     }));
-    const wv = clamp((p - 0.66) / 0.24);
+    // „Willkommen“ erscheint, sobald der Bogen fast den ganzen Bildschirm füllt
+    const wv = clamp((p - 0.48) / 0.22);
     H.welcome.style.opacity = wv.toFixed(3);
     H.welcome.style.transform = `translate3d(0,${((1 - easeOut(wv)) * 48).toFixed(1)}px,0)`;
     H.welcome.classList.toggle('is-on', wv > 0.6);
