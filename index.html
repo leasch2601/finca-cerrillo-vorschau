@@ -24,7 +24,7 @@
 
 <div class="loader" aria-hidden="true">
   <div class="loader__inner">
-    <svg class="sun loader__sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg>
+    <span class="sun loader__sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span>
     <span class="loader__word">Finca Cerrillo</span>
     <span class="loader__count">000</span>
   </div>
@@ -82,11 +82,12 @@
       </h1>
 
       <div class="hero__frame" aria-hidden="true"></div>
-      <div class="hero__intro" style="position:absolute;inset:0;z-index:3;pointer-events:none">
+      <div class="hero__intro">
         <div class="hero__media">
           <video autoplay muted loop playsinline preload="auto" poster="assets/img/beach-golden.jpg" aria-label="Filmaufnahmen: Küste, Ausritte und die Finca">
             <source src="assets/video/finca-hero.mp4" type="video/mp4">
           </video>
+          <div class="hero__shade"></div>
         </div>
       </div>
 
@@ -104,7 +105,7 @@
             <defs><path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
             <text><textPath href="#seal-path" textLength="486" lengthAdjust="spacing">Reiturlaub am Meer · Costa de la Luz · </textPath></text>
           </svg>
-          <svg class="sun" viewBox="0 0 68.04 65.9" aria-hidden="true"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg>
+          <span class="sun" aria-hidden="true"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span>
         </div>
         <p class="hero__note" data-reveal style="--d:.5s">Strandausritte, Dressur auf andalusischen Pferden – und eine herzliche, familiäre Atmosphäre.</p>
         <div class="scroll-hint" data-reveal="fade" style="--d:.6s"><i></i>Scrollen</div>
@@ -124,10 +125,10 @@
       </div>
       <div class="grid intro__row">
         <div class="intro__img media arch reveal-img" data-cursor="Ausritt">
-          <div class="media__inner" data-speed="0.1"><img src="assets/img/ayore-sunset.jpg" alt="Reiterin auf einem Schimmel im Abendlicht zwischen Pinien" loading="lazy"></div>
+          <div class="media__inner" data-speed="0.1"><img decoding="async" src="assets/img/ayore-sunset.jpg" alt="Reiterin auf einem Schimmel im Abendlicht zwischen Pinien" loading="lazy"></div>
         </div>
         <div class="intro__img2 media rounded reveal-img" style="--d:.15s">
-          <div class="media__inner" data-speed="0.06"><img src="assets/img/cruzcampo-forest.jpg" alt="Cruzcampo mit Reiterin im Pinienwald" loading="lazy"></div>
+          <div class="media__inner" data-speed="0.06"><img decoding="async" src="assets/img/cruzcampo-forest.jpg" alt="Cruzcampo mit Reiterin im Pinienwald" loading="lazy"></div>
         </div>
         <div class="intro__text body-text" data-reveal>
           <p>Wir sind Pia, Gabriela und Uli und haben uns den Traum eines Reiterhofes in Spanien mit unseren Pferden erfüllt.</p>
@@ -140,8 +141,8 @@
 
   <div class="marquee" data-marquee aria-hidden="true">
     <div class="marquee__track">
-      <span class="marquee__item">Strandausritte <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg> <span class="o">Pinienwälder</span> <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg> Dressur <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg> <span class="o">Costa de la Luz</span> <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg></span>
-      <span class="marquee__item">Strandausritte <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg> <span class="o">Pinienwälder</span> <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg> Dressur <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg> <span class="o">Costa de la Luz</span> <svg class="sun" viewBox="0 0 68.04 65.9"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg></span>
+      <span class="marquee__item">Strandausritte <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Pinienwälder</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> Dressur <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Costa de la Luz</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span></span>
+      <span class="marquee__item">Strandausritte <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Pinienwälder</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> Dressur <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Costa de la Luz</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span></span>
     </div>
   </div>
 
@@ -158,28 +159,28 @@
       <div class="offers__list" data-hover-list>
         <a class="offer" href="angebot.html#ausritte" data-hover-index="0" data-reveal>
           <span class="offer__num">01</span>
-          <span class="offer__thumb"><img src="assets/img/beach-waves.jpg" alt="" loading="lazy"></span>
+          <span class="offer__thumb"><img decoding="async" src="assets/img/beach-waves.jpg" alt="" loading="lazy"></span>
           <span class="offer__title">Ausritte</span>
           <span class="offer__desc">Durch Pinienwälder, entlang der Küste und direkt am Strand.</span>
           <span class="offer__arrow"><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
         </a>
         <a class="offer" href="angebot.html#dressur" data-hover-index="1" data-reveal>
           <span class="offer__num">02</span>
-          <span class="offer__thumb"><img src="assets/img/vistoso.jpg" alt="" loading="lazy"></span>
+          <span class="offer__thumb"><img decoding="async" src="assets/img/vistoso.jpg" alt="" loading="lazy"></span>
           <span class="offer__title">Dressur&shy;unterricht</span>
           <span class="offer__desc">Individueller Unterricht mit Gabriela auf fein ausgebildeten Pferden.</span>
           <span class="offer__arrow"><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
         </a>
         <a class="offer" href="angebot.html#unterkunft" data-hover-index="2" data-reveal>
           <span class="offer__num">03</span>
-          <span class="offer__thumb"><img src="assets/img/room-bed.jpg" alt="" loading="lazy"></span>
+          <span class="offer__thumb"><img decoding="async" src="assets/img/room-bed.jpg" alt="" loading="lazy"></span>
           <span class="offer__title">Unterkunft</span>
           <span class="offer__desc">Drei Doppelzimmer und ein Apartment – Frühstück inklusive.</span>
           <span class="offer__arrow"><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
         </a>
         <a class="offer" href="angebot.html#lage" data-hover-index="3" data-reveal>
           <span class="offer__num">04</span>
-          <span class="offer__thumb"><img src="assets/img/beach-sunset.jpg" alt="" loading="lazy"></span>
+          <span class="offer__thumb"><img decoding="async" src="assets/img/beach-sunset.jpg" alt="" loading="lazy"></span>
           <span class="offer__title">Lage</span>
           <span class="offer__desc">Nur wenige Minuten zum Strand von Roche und nach Conil.</span>
           <span class="offer__arrow"><svg class="ico"><use href="#i-arrow-ur"/></svg></span>
@@ -187,10 +188,10 @@
       </div>
     </div>
     <div class="hover-reveal" aria-hidden="true">
-      <img src="assets/img/beach-waves.jpg" alt="" loading="lazy">
-      <img src="assets/img/vistoso.jpg" alt="" loading="lazy">
-      <img src="assets/img/room-bed.jpg" alt="" loading="lazy">
-      <img src="assets/img/beach-sunset.jpg" alt="" loading="lazy">
+      <img decoding="async" src="assets/img/beach-waves.jpg" alt="" loading="lazy">
+      <img decoding="async" src="assets/img/vistoso.jpg" alt="" loading="lazy">
+      <img decoding="async" src="assets/img/room-bed.jpg" alt="" loading="lazy">
+      <img decoding="async" src="assets/img/beach-sunset.jpg" alt="" loading="lazy">
     </div>
   </section>
 
@@ -205,32 +206,32 @@
           <a class="btn btn--light magnetic" href="pferde.html"><span>Alle Pferde</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
         </div>
         <a class="hcard" href="pferde.html#africano" data-cursor="Kennenlernen">
-          <div class="hcard__img media arch"><img src="assets/img/africano.jpg" alt="Africano mit Reiterin am Strand" loading="lazy" style="object-position:62% 50%"></div>
+          <div class="hcard__img media arch"><img decoding="async" src="assets/img/africano.jpg" alt="Africano mit Reiterin am Strand" loading="lazy" style="object-position:62% 50%"></div>
           <div class="hcard__top"><h3 class="hcard__name">Africano</h3><span class="hcard__no">05</span></div>
           <p class="hcard__meta">PRE · Wallach · 2009</p>
         </a>
         <a class="hcard" href="pferde.html#vistoso" data-cursor="Kennenlernen">
-          <div class="hcard__img media arch"><img src="assets/img/vistoso.jpg" alt="Vistoso, ein Falbe, auf dem Reitplatz" loading="lazy" style="object-position:58% 50%"></div>
+          <div class="hcard__img media arch"><img decoding="async" src="assets/img/vistoso.jpg" alt="Vistoso, ein Falbe, auf dem Reitplatz" loading="lazy" style="object-position:58% 50%"></div>
           <div class="hcard__top"><h3 class="hcard__name">Vistoso</h3><span class="hcard__no">02</span></div>
           <p class="hcard__meta">PRE · Hengst · 2019</p>
         </a>
         <a class="hcard" href="pferde.html#cruzcampo" data-cursor="Kennenlernen">
-          <div class="hcard__img media arch"><img src="assets/img/cruzcampo-beach.jpg" alt="Cruzcampo mit Reiterin am Strand" loading="lazy" style="object-position:40% 50%"></div>
+          <div class="hcard__img media arch"><img decoding="async" src="assets/img/cruzcampo-beach.jpg" alt="Cruzcampo mit Reiterin am Strand" loading="lazy" style="object-position:40% 50%"></div>
           <div class="hcard__top"><h3 class="hcard__name">Cruzcampo</h3><span class="hcard__no">07</span></div>
           <p class="hcard__meta">PRE · Hengst · 2017</p>
         </a>
         <a class="hcard" href="pferde.html#senorito" data-cursor="Kennenlernen">
-          <div class="hcard__img media arch"><img src="assets/img/senorito.jpg" alt="Señorito auf dem Reitplatz" loading="lazy" style="object-position:45% 50%"></div>
+          <div class="hcard__img media arch"><img decoding="async" src="assets/img/senorito.jpg" alt="Señorito auf dem Reitplatz" loading="lazy" style="object-position:45% 50%"></div>
           <div class="hcard__top"><h3 class="hcard__name">Señorito</h3><span class="hcard__no">04</span></div>
           <p class="hcard__meta">Andalusier · Wallach · 2018</p>
         </a>
         <a class="hcard" href="pferde.html#ayore" data-cursor="Kennenlernen">
-          <div class="hcard__img media arch"><img src="assets/img/ayore-forest.jpg" alt="Ayore, ein Schimmel, im Pinienwald" loading="lazy" style="object-position:50% 50%"></div>
+          <div class="hcard__img media arch"><img decoding="async" src="assets/img/ayore-forest.jpg" alt="Ayore, ein Schimmel, im Pinienwald" loading="lazy" style="object-position:50% 50%"></div>
           <div class="hcard__top"><h3 class="hcard__name">Ayore</h3><span class="hcard__no">09</span></div>
           <p class="hcard__meta">Hispano-Araber · Wallach · 2014</p>
         </a>
         <a class="hcard" href="pferde.html#pirata" data-cursor="Kennenlernen">
-          <div class="hcard__img media arch"><img src="assets/img/pirata.jpg" alt="Pirata, Lusitano-Wallach" loading="lazy"></div>
+          <div class="hcard__img media arch"><img decoding="async" src="assets/img/pirata.jpg" alt="Pirata, Lusitano-Wallach" loading="lazy"></div>
           <div class="hcard__top"><h3 class="hcard__name">Pirata</h3><span class="hcard__no">03</span></div>
           <p class="hcard__meta">Lusitano · Wallach · 2015</p>
         </a>
@@ -243,7 +244,7 @@
   <!-- Zitat -->
   <section class="section quote section--sand">
     <div class="wrap">
-      <svg class="sun" viewBox="0 0 68.04 65.9" aria-hidden="true"><use class="rays" href="#sun-rays"/><use href="#sun-core"/></svg>
+      <span class="sun" aria-hidden="true"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span>
       <blockquote data-split><span class="mark">„</span>Ein Ort des Wohlfühlens, der Freundschaft und der Leidenschaft zum Pferd.<span class="mark">“</span></blockquote>
       <cite data-reveal>Pia, Gabriela &amp; Uli</cite>
     </div>
