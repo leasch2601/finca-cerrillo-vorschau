@@ -347,7 +347,7 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 
 /* ---------- Angebot als Boxen: Bild blendet ein, beim Darüberfahren wird die Box beige ---------- */
 .offers__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: clamp(32px, 4vw, 64px); }
-.offers { padding-bottom: clamp(24px, 2.5vw, 44px); }
+.offers { padding-bottom: clamp(56px, 6vw, 100px); }
 .offers__head .h2 { max-width: 12ch; }
 .offers__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 20px); }
 .offer {
@@ -364,6 +364,9 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .js .offer.is-in .offer__img img { transform: scale(1); }
 /* beige Fläche, die von unten hochfährt */
 .offer__panel { position: absolute; z-index: -1; inset: 0; background: var(--sand); transform: translate3d(0, 101%, 0); transition: transform .8s var(--ease); }
+/* Logo in der beigen Fläche: dreht sich ein, sobald die Fläche oben ist */
+.offer__sun { position: absolute; left: 50%; top: 41%; width: clamp(60px, 30%, 112px); translate: -50% -50%; opacity: 0; transform: scale(.45) rotate(-120deg); transition: opacity .4s, transform 1.1s var(--ease); }
+.offer__sun > .rays { animation-play-state: paused; }
 .offer__top { display: flex; justify-content: space-between; align-items: flex-start; }
 .offer__num { font: italic 300 1.15rem/1 var(--serif); transition: color .5s; }
 .offer__arrow { width: clamp(40px, 3.4vw, 54px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(252, 250, 242, .55); display: grid; place-items: center; transition: background .5s, color .5s, border-color .5s, transform .8s var(--ease); }
@@ -373,6 +376,8 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .offer__desc { display: block; max-width: 26ch; margin-top: .9rem; font-size: .95rem; line-height: 1.5; color: var(--muted); opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .5s, transform .8s var(--ease); }
 @media (hover: hover) {
   .offer:hover .offer__panel, .offer:focus-visible .offer__panel { transform: none; }
+  .offer:hover .offer__sun, .offer:focus-visible .offer__sun { opacity: 1; transform: none; transition-delay: .18s; }
+  .offer:hover .offer__sun > .rays, .offer:focus-visible .offer__sun > .rays { animation-play-state: running; }
   .offer:hover, .offer:focus-visible { color: var(--brown); }
   .offer:hover .offer__num, .offer:focus-visible .offer__num { color: var(--red); }
   .offer:hover .offer__title, .offer:focus-visible .offer__title { transform: translate3d(0, -6px, 0); }
