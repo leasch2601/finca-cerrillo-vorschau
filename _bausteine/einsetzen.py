@@ -16,13 +16,17 @@ def paths_of(svg_file):
     txt = (root / "assets" / "logo" / svg_file).read_text(encoding="utf-8")
     return re.findall(r'<path[^>]*?\sd="([^"]+)"', txt)
 
-word = "".join(f'<path d="{d}"/>' for d in paths_of("wordmark.svg"))
+word_paths = paths_of("wordmark.svg")
+word = "".join(f'<path d="{d}"/>' for d in word_paths)
+# Die ersten 17 Formen sind die Sonne in der Mitte, der Rest die Buchstaben
+word_text = "".join(f'<path d="{d}"/>' for d in word_paths[17:])
 sun = paths_of("sun.svg")
 sprite = (
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'
     '<defs>'
     + "".join(line.strip() for line in (b / "icons.svg").read_text(encoding="utf-8").splitlines())
     + f'<symbol id="wordmark" viewBox="0 0 872.02 102.78"><g fill="currentColor">{word}</g></symbol>'
+    + f'<symbol id="wordmark-text" viewBox="0 0 872.02 102.78"><g fill="currentColor">{word_text}</g></symbol>'
     + f'<symbol id="sun-core" viewBox="0 0 68.04 65.9"><path fill="currentColor" d="{sun[0]}"/></symbol>'
     + '<symbol id="sun-rays" viewBox="0 0 68.04 65.9"><g fill="currentColor">'
     + "".join(f'<path d="{d}"/>' for d in sun[1:])
