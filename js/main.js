@@ -228,6 +228,8 @@
     }
   }
 
+  /* Der Bogen behält seine Form und wächst als Ganzes – nur transform,
+     es wird nichts neu gezeichnet. Das Video startet zentriert im Bogen. */
   function heroMeasure() {
     if (!H) return;
     H.top = absTop(hero);
@@ -235,7 +237,17 @@
     H.W = H.sticky.clientWidth;
     H.Hh = H.sticky.clientHeight;
     const fr = H.frame;
-    H.f = { t: fr.offsetTop, l: fr.offsetLeft, w: fr.offsetWidth, h: fr.offsetHeight };
+    const f = (H.f = { t: fr.offsetTop, l: fr.offsetLeft, w: fr.offsetWidth, h: fr.offsetHeight });
+    H.k0 = Math.max(f.w / H.W, f.h / H.Hh) * 1.12;
+    H.sEnd = Math.max(H.W / f.w, (H.Hh + 40) / Math.max(1, f.h - f.w / 2)) * 1.02;
+    const ms = H.media.style;
+    ms.width = `${f.w}px`;
+    ms.height = `${f.h}px`;
+    ms.borderRadius = `${f.w / 2}px ${f.w / 2}px 0 0`;
+    if (H.video) {
+      H.video.style.width = `${H.W}px`;
+      H.video.style.height = `${H.Hh}px`;
+    }
     H.lastP = -1;
   }
 
@@ -244,17 +256,28 @@
     const p = clamp((y - H.top) / H.dist);
     if (p === H.lastP) return;
     H.lastP = p;
-    const f = H.f;
+    const { f, W } = H;
+    const Hh = H.Hh;
+    const n = (v) => v.toFixed(2);
     const e = easeIO(clamp(p / 0.72));
-    const t = lerp(f.t, 0, e).toFixed(2);
-    const l = lerp(f.l, 0, e).toFixed(2);
-    const r = lerp(H.W - f.l - f.w, 0, e).toFixed(2);
-    const b = lerp(H.Hh - f.t - f.h, 0, e).toFixed(2);
-    const rad = lerp(f.w / 2, 0, e).toFixed(2);
-    H.media.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${rad}px ${rad}px 0px 0px)`;
-    if (H.video) H.video.style.transform = `scale(${lerp(1.22, 1, e).toFixed(4)})`;
+    // Bogen: wächst gleichmäßig, wandert zur Mitte, Rundung verschwindet oben aus dem Bild
+    const sc = lerp(1, H.sEnd, e);
+    const L = lerp(f.l + f.w / 2, W / 2, e) - (f.w * sc) / 2;
+    const T = lerp(f.t + f.h, Hh + 40, e) - f.h * sc;
+    H.media.style.transform = `translate3d(${n(L)}px,${n(T)}px,0) scale(${sc.toFixed(5)})`;
+    // Video: deckt immer den sichtbaren Teil des Bogens, Mittelpunkt und Zoom gleiten zum Vollbild
+    if (H.video) {
+      const vx0 = Math.max(0, L);
+      const vy0 = Math.max(0, T);
+      const vx1 = Math.min(W, L + f.w * sc);
+      const vy1 = Math.min(Hh, T + f.h * sc);
+      const k = Math.max(lerp(H.k0, 1, e), ((vx1 - vx0) / W) * 1.02, ((vy1 - vy0) / Hh) * 1.02);
+      const cx = lerp((vx0 + vx1) / 2, W / 2, e);
+      const cyv = lerp((vy0 + vy1) / 2, Hh / 2, e);
+      H.video.style.transform = `translate3d(${n((cx - (k * W) / 2 - L) / sc)}px,${n((cyv - (k * Hh) / 2 - T) / sc)}px,0) scale(${(k / sc).toFixed(5)})`;
+    }
     if (H.shade) H.shade.style.opacity = clamp((p - 0.45) / 0.3).toFixed(3);
-    const shift = e * H.W * 0.22;
+    const shift = e * W * 0.22;
     if (H.lines[0]) H.lines[0].style.transform = `translate3d(${(-shift).toFixed(1)}px,0,0)`;
     if (H.lines[1]) H.lines[1].style.transform = `translate3d(${(shift * 0.5).toFixed(1)}px,0,0)`;
     if (H.lines[2]) H.lines[2].style.transform = `translate3d(${shift.toFixed(1)}px,0,0)`;
@@ -390,7 +413,6 @@
       const sx = (x.w - 2 * inset) / x.w;
       x.el._sx = sx;
       x.el.style.transform = `scaleX(${sx.toFixed(4)})`;
-      x.el.style.borderRadius = `${lerp(28, 0, p).toFixed(1)}px`;
     });
   }
 
