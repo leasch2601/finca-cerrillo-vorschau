@@ -221,7 +221,7 @@
       lines: $$('.hero__title .l', hero),
       welcome: $('.hero__welcome', hero),
       fades: $$('.hero__meta, .hero__bottom', hero),
-      quick: $$('.hero__seal, .hero__outline', hero),
+      quick: $$('.hero__outline', hero),
       inside: $('.hero__inside', hero),
       linesIn: [],
       top: 0, dist: 1, W: 0, Hh: 0, f: null, lastP: -1,
