@@ -82,11 +82,13 @@
       </h1>
 
       <div class="hero__frame" aria-hidden="true"></div>
+      <div class="hero__outline" aria-hidden="true"></div>
       <div class="hero__intro">
         <div class="hero__media">
           <video autoplay muted loop playsinline preload="auto" poster="assets/img/beach-golden.jpg" aria-label="Filmaufnahmen: Ausritte am Strand und im Pinienwald, Sonnenuntergang über dem Meer">
             <source src="assets/video/finca-hero.mp4" type="video/mp4">
           </video>
+          <div class="hero__inside" aria-hidden="true"></div>
         </div>
         <div class="hero__shade"></div>
       </div>
@@ -99,14 +101,15 @@
         </div>
       </div>
 
-      <div class="hero__bottom">
-        <div class="seal" data-reveal="fade" style="--d:.4s">
+      <div class="seal hero__seal" data-reveal="fade" style="--d:.5s">
           <svg class="seal__text" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="seal-path" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
             <text><textPath href="#seal-path" textLength="486" lengthAdjust="spacing">Reiturlaub am Meer · Costa de la Luz · </textPath></text>
           </svg>
           <span class="sun" aria-hidden="true"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span>
-        </div>
+      </div>
+
+      <div class="hero__bottom">
         <p class="hero__note" data-reveal style="--d:.5s">Strandausritte, Dressur auf andalusischen Pferden – und eine herzliche, familiäre Atmosphäre.</p>
         <div class="scroll-hint" data-reveal="fade" style="--d:.6s"><i></i>Scrollen</div>
       </div>
