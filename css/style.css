@@ -289,6 +289,16 @@ body::after {
 .hero__outline { position: absolute; z-index: 2; pointer-events: none; left: calc(50% - var(--fw) / 2 - 16px); top: calc(var(--ft) - 16px); width: calc(var(--fw) + 32px); height: calc(var(--fh) + 16px); border: 1px solid rgba(205, 36, 28, .55); border-bottom: 0; border-radius: 1000px 1000px 0 0; }
 .js .hero__outline { opacity: 0; transform: scale(.96); transform-origin: 50% 100%; transition: opacity 1.4s ease .9s, transform 1.8s var(--ease) .9s; }
 .is-ready .hero__outline { opacity: 1; transform: none; }
+/* Seitenfenster links und rechts vom Video (versetzt, verschieden groß) */
+.hero__win { position: absolute; z-index: 2; pointer-events: none; will-change: transform, opacity; }
+.hero__win--l { left: calc(var(--pad) + 3vw); top: 45vh; width: clamp(160px, 14vw, 270px); }
+.hero__win--r { right: calc(var(--pad) + 2vw); top: 34vh; width: clamp(140px, 11.5vw, 220px); }
+.hero__win-in { overflow: hidden; aspect-ratio: 3 / 4.1; background: var(--sand-2); }
+.hero__win-in img { width: 100%; height: 100%; object-fit: cover; }
+.js .hero__win-in { opacity: 0; transform: translate3d(0, 12vh, 0); transition: transform 1.8s var(--ease) .45s, opacity 1.1s ease .45s; }
+.js .hero__win--r .hero__win-in { transition-delay: .6s; }
+.is-ready .hero__win-in { opacity: 1; transform: none; }
+html:not(.js) .hero__win { display: none; }
 .hero__intro { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .js .hero__intro { opacity: 0; transform: translate3d(0, 16vh, 0); transition: transform 1.7s var(--ease) .15s, opacity 1s ease .15s; }
 .is-ready .hero__intro { opacity: 1; transform: none; }
@@ -760,7 +770,7 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
   .brand svg { height: 17px; }
 
   .hero { height: 200vh; height: 200svh; }
-  .hero__meta { display: none; }
+  .hero__meta, .hero__win { display: none; }
   .hero__sticky { --tf: 12vw; --tt: calc(var(--header-h) + 5vh); --fw: 74vw; }
     .hero__note { display: none; }
   .hero__bottom { display: none; }

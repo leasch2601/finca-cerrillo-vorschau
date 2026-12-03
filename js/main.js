@@ -226,6 +226,7 @@
       welcome: $('.hero__welcome', hero),
       fades: [],
       quick: $$('.hero__outline', hero),
+      wins: $$('.hero__win', hero),
       top: 0, dist: 1, W: 0, Hh: 0, f: null, lastP: -1,
     };
     if (H.video) {
@@ -308,6 +309,13 @@
       w.style.opacity = wo.toFixed(3);
     });
     if (H.title) H.title.style.visibility = wo > 0 ? '' : 'hidden';
+    // Die Seitenfenster weichen ebenfalls nach außen aus, der Bogen schiebt sich darüber
+    const wf = 1 - clamp(t * 1.25);
+    H.wins.forEach((el, i) => {
+      const dir = i === 0 ? -1 : 1;
+      el.style.transform = `translate3d(${n(dir * W * 0.1 * te)}px,${n(-Hh * (0.08 + i * 0.04) * te)}px,0)`;
+      hide(el, wf);
+    });
     // Ecktexte gleiten mit nach außen
     // (die Einblend-Übergänge werden dabei abgeschaltet, sonst laufen sie hinterher)
     const so = 1 - clamp(t * 1.4);
