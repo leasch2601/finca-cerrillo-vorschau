@@ -469,6 +469,14 @@
     });
   }
 
+  /* ---------- Sprungmarken, die genau am Abschnittsanfang landen sollen ---------- */
+  $$('a[data-jump]').forEach((a) => a.addEventListener('click', (e) => {
+    const target = $(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    window.scrollTo({ top: absTop(target), behavior: reduce ? 'auto' : 'smooth' });
+  }));
+
   /* ---------- Laufband (Richtung folgt dem Scrollen) ---------- */
   const marquees = $$('[data-marquee]').map((m) => {
     const track = $('.marquee__track', m);
