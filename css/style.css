@@ -468,10 +468,10 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .site-footer { position: relative; background: var(--earth); color: var(--cream); padding-top: clamp(72px, 8vw, 140px); overflow: hidden; }
 .footer__cta { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; }
 .footer__cta .eyebrow { grid-column: 1 / -1; margin-bottom: 1.6rem; }
-.footer__title { grid-column: 1 / span 9; font: 300 clamp(2.6rem, 6vw, 6.8rem)/.92 var(--serif); letter-spacing: -.05em; }
+.footer__title { grid-column: 1 / span 9; font: 300 clamp(2.2rem, 4.2vw, 4.8rem)/.95 var(--serif); letter-spacing: -.05em; }
 .footer__title em { font-style: italic; color: var(--sage); }
 .footer__cta .btn { grid-column: 10 / span 3; justify-self: end; margin-bottom: 1rem; }
-.footer__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: clamp(64px, 8vw, 130px); padding-top: clamp(28px, 3vw, 48px); border-top: 1px solid var(--line-light); font-size: .98rem; }
+.footer__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: clamp(40px, 4.5vw, 76px); padding-top: clamp(28px, 3vw, 48px); border-top: 1px solid var(--line-light); font-size: .98rem; }
 .footer__label { font: 500 .68rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.1rem; }
 .footer__grid address { font-style: normal; }
 .footer__grid a { transition: color .4s; }
@@ -679,14 +679,19 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .lightbox__count { position: absolute; top: clamp(30px, 3vw, 46px); left: clamp(16px, 3vw, 48px); font: italic 300 1.1rem var(--serif); }
 
 /* ---------- Über uns ---------- */
-.dict { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; }
-.dict__word { grid-column: 1 / span 7; font: 300 clamp(3.2rem, 8.4vw, 9rem)/.88 var(--serif); letter-spacing: -.05em; }
+/* Wörterbuch-Eintrag: Stichwort mit Artikel und Wortart, darunter zwei Bedeutungen zwischen feinen Linien */
+.dict { max-width: 1000px; margin-inline: auto; text-align: center; }
+.dict__word { font: 300 clamp(3rem, 7vw, 7.6rem)/.9 var(--serif); letter-spacing: -.05em; }
 .dict__word .dot { color: var(--red); }
-.dict__def { grid-column: 9 / span 4; border-top: 1px solid var(--line); padding-top: 1.4rem; }
-.dict__def .eyebrow { margin-bottom: 1rem; }
-.dict__def p:not(.eyebrow) { font: 300 clamp(1.3rem, 1.8vw, 1.9rem)/1.25 var(--serif); }
-.dict__def p em { font-style: italic; color: var(--red); }
-.dict__def .eyebrow i { text-transform: none; letter-spacing: .02em; font: italic 300 .95rem/1 var(--serif); }
+.dict__meta { display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; row-gap: .6rem; margin-top: clamp(18px, 1.8vw, 28px); font: 500 .66rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.dict__meta span + span::before { content: "·"; margin-inline: .9rem; color: var(--red); }
+.dict__meta .dict__es { font: italic 300 1.15rem/1 var(--serif); letter-spacing: 0; text-transform: none; color: var(--brown); }
+.dict__senses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(28px, 3vw, 48px); border-block: 1px solid var(--line); text-align: left; }
+.dict__senses li { display: flex; gap: clamp(12px, 1.2vw, 20px); padding: clamp(22px, 2.4vw, 38px) clamp(18px, 2.8vw, 48px); }
+.dict__senses li + li { border-left: 1px solid var(--line); }
+.dict__n { flex: none; font: italic 300 1.1rem/1.9 var(--serif); color: var(--red); }
+.dict__senses p { font: 300 clamp(1.25rem, 1.7vw, 1.75rem)/1.3 var(--serif); letter-spacing: -.01em; }
+.dict__senses em { font-style: italic; color: var(--red); }
 .team { border-bottom: 1px solid var(--line); }
 .member { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); padding-block: clamp(36px, 4.4vw, 76px); border-top: 1px solid var(--line); align-items: start; }
 .member__no { grid-column: 1 / span 1; font: italic 300 1.1rem var(--serif); color: var(--red); padding-top: 1rem; }
@@ -788,7 +793,7 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
   .fact:nth-child(2) { border-right: 0; }
   .fact:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 1.6rem; }
   .fact:nth-child(3) { padding-left: 0; }
-  .package { grid-template-columns: 1fr; }
+  .package { grid-template-columns: minmax(0, 1fr); }
   .footer__grid { grid-template-columns: repeat(2, 1fr); row-gap: 2.4rem; }
 }
 
@@ -835,8 +840,12 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
   .drawer__content { padding-top: 32px; }
   .drawer__close { top: 16px; }
 
-  .dict__word, .dict__def { grid-column: 1 / -1; }
-  .dict__def { margin-top: 2.4rem; }
+  /* Spalten mit festen Angaben im HTML stehen auf dem Handy untereinander */
+  .grid > [style*="grid-column"] { grid-column: 1 / -1 !important; }
+  .grid > [style*="grid-column"] + [style*="grid-column"] { margin-top: 2rem; }
+  .dict__senses { grid-template-columns: 1fr; }
+  .dict__senses li { padding-inline: 0; }
+  .dict__senses li + li { border-left: 0; border-top: 1px solid var(--line); }
   .member__no { display: none; }
   .member__pic { grid-column: 1 / span 5; }
   .member__name { grid-column: 6 / -1; align-self: center; }
@@ -849,10 +858,17 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
   .map { aspect-ratio: 4 / 5; }
 
   .footer__title, .footer__cta .btn { grid-column: 1 / -1; justify-self: start; }
-  .footer__cta .btn { margin-top: 2.4rem; }
+  .footer__cta .btn { margin-top: 1.6rem; }
 }
 
 @media (max-width: 600px) {
+  .btn--lg { padding: 1.15em 1.7em; font-size: .74rem; }
+  .builder .btn { white-space: normal; line-height: 1.35; }
+  .builder { padding: 26px 22px; }
+  .stepper-row label { min-width: 0; font-size: 1.15rem; hyphens: auto; }
+  .stepper { flex: none; gap: .2rem; }
+  .stepper button { width: 34px; height: 34px; }
+  .stepper input { width: 2em; }
   .offers__grid { grid-template-columns: 1fr; }
   .offer { aspect-ratio: 4 / 3.8; }
   .offer__title { font-size: 12.5vw; }
