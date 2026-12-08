@@ -107,7 +107,8 @@
         if (el.dataset.count) countUp(el);
         io.unobserve(el);
       }),
-    { rootMargin: '0px 0px -10% 0px' }
+    // Ruhige Seiten (Angebot) blenden etwas früher ein
+    { rootMargin: body.classList.contains('calm') ? '0px 0px -4% 0px' : '0px 0px -10% 0px' }
   );
   if (!reduce) $$('[data-count]').forEach((el) => (el.textContent = '0'));
   const observeAll = (root = document) =>
@@ -701,10 +702,10 @@
   if (grid) {
     const cards = $$('.h-card', grid);
     const buttons = $$('[data-filter]');
-    const cols = () => (vw <= 600 ? 1 : vw <= 900 ? 2 : 3);
+    const cols = () => (vw <= 600 ? 1 : vw <= 900 ? 2 : vw <= 1100 ? 3 : 4);
     const layout = () => {
       const c = cols();
-      cards.filter((x) => !x.hidden).forEach((card, i) => card.classList.toggle('is-offset', c > 1 && i % c === 1));
+      cards.filter((x) => !x.hidden).forEach((card, i) => card.classList.toggle('is-offset', c > 1 && (c === 3 ? i % 3 === 1 : i % 2 === 1)));
     };
     layout();
     addEventListener('resize', layout);
