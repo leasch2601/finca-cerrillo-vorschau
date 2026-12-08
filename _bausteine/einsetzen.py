@@ -21,6 +21,9 @@ word = "".join(f'<path d="{d}"/>' for d in word_paths)
 # Die ersten 17 Formen sind die Sonne in der Mitte, der Rest die Buchstaben
 word_text = "".join(f'<path d="{d}"/>' for d in word_paths[17:])
 sun = paths_of("sun.svg")
+# Umriss-Version: erste Form ist der Kreis mit Pferdekopf, danach die Strahlen
+sun_line = paths_of("sun-line.svg")
+SUN_LINE_VB = "102.2 95.5 416.8 401"
 sprite = (
     '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">'
     '<defs>'
@@ -30,6 +33,10 @@ sprite = (
     + f'<symbol id="sun-core" viewBox="0 0 68.04 65.9"><path fill="currentColor" d="{sun[0]}"/></symbol>'
     + '<symbol id="sun-rays" viewBox="0 0 68.04 65.9"><g fill="currentColor">'
     + "".join(f'<path d="{d}"/>' for d in sun[1:])
+    + "</g></symbol>"
+    + f'<symbol id="sun-line-core" viewBox="{SUN_LINE_VB}"><path fill="currentColor" d="{sun_line[0]}"/></symbol>'
+    + f'<symbol id="sun-line-rays" viewBox="{SUN_LINE_VB}"><g fill="currentColor">'
+    + "".join(f'<path d="{d}"/>' for d in sun_line[1:])
     + "</g></symbol></defs></svg>"
 )
 
