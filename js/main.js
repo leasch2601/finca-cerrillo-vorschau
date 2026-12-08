@@ -107,7 +107,7 @@
         if (el.dataset.count) countUp(el);
         io.unobserve(el);
       }),
-    // Ruhige Seiten (Angebot) blenden etwas früher ein
+    // Ruhige Seiten (Angebot, Pferde) blenden etwas früher ein
     { rootMargin: body.classList.contains('calm') ? '0px 0px -4% 0px' : '0px 0px -10% 0px' }
   );
   if (!reduce) $$('[data-count]').forEach((el) => (el.textContent = '0'));
