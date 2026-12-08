@@ -169,6 +169,7 @@
   const header = $('.site-header');
   const darkZones = $$('[data-header-dark]').map((el) => ({ el, hero: el.dataset.headerDark === 'hero', top: 0, bottom: 0 }));
   let lastDirY = ty;
+  let headerHoldUntil = 0; // während eines Sprungs der Unternavigation bleibt die Kopfzeile eingeklappt
   let menuOpen = false;
   let heroDark = false;
 
@@ -183,7 +184,7 @@
     if (!header) return;
     header.classList.toggle('is-scrolled', ty > 30);
     if (Math.abs(ty - lastDirY) > 6) {
-      const hide = ty > lastDirY && ty > 240 && !menuOpen;
+      const hide = (performance.now() < headerHoldUntil && ty > 240) || (ty > lastDirY && ty > 240 && !menuOpen);
       header.classList.toggle('is-hidden', hide);
       doc.classList.toggle('header-hidden', hide);
       lastDirY = ty;
@@ -589,6 +590,24 @@
       { rootMargin: '-42% 0px -52% 0px' }
     );
     targets.forEach((t) => spy.observe(t));
+    // Sprung: Kopfzeile eingeklappt lassen und den Abschnitt so setzen, dass sein Inhalt
+    // immer gleich weit unter der Unternavigation beginnt – egal ob nach oben oder unten.
+    links.forEach((a) => a.addEventListener('click', (e) => {
+      const t = $(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      const pad = parseFloat(getComputedStyle(t).paddingTop) || 0;
+      const under = 14 + subnav.offsetHeight + 24; // 14px = Abstand der Unternavigation bei eingeklappter Kopfzeile
+      const y = Math.max(0, absTop(t) + pad - under);
+      headerHoldUntil = performance.now() + 2200;
+      if (y > 240) {
+        header.classList.add('is-hidden');
+        doc.classList.add('header-hidden');
+      }
+      addEventListener('scrollend', () => { headerHoldUntil = 0; lastDirY = ty; }, { once: true });
+      history.replaceState(null, '', a.getAttribute('href'));
+      window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }));
     addEventListener('resize', () => setActive(links.find((l) => l.classList.contains('is-active'))));
   }
 
