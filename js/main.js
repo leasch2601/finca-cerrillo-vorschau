@@ -26,6 +26,17 @@
   });
   $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /* ---------- Knöpfe: Beschriftung bekommt eine zweite Zeile zum Hochrollen ---------- */
+  $$('.btn > span:first-child').forEach((label) => {
+    const text = label.textContent.trim();
+    const roll = document.createElement('span');
+    roll.className = 'btn__roll';
+    roll.dataset.text = text;
+    roll.textContent = text;
+    label.classList.add('btn__label');
+    label.replaceChildren(roll);
+  });
+
   /* ---------- Text in Wörter / Buchstaben zerlegen ---------- */
   function splitWords(el) {
     let i = 0;
@@ -528,16 +539,6 @@
     document.addEventListener('pointerout', (e) => {
       const t = e.target.closest('[data-cursor]');
       if (t && !t.contains(e.relatedTarget)) cursor.classList.remove('is-active');
-    });
-
-    $$('.magnetic').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const dx = e.clientX - (r.left + r.width / 2);
-        const dy = e.clientY - (r.top + r.height / 2);
-        el.style.transform = `translate3d(${dx * 0.28}px,${dy * 0.36}px,0)`;
-      });
-      el.addEventListener('pointerleave', () => (el.style.transform = ''));
     });
 
   }
