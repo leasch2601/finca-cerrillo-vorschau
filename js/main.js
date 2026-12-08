@@ -738,7 +738,6 @@
 
     const drawer = $('.drawer');
     const dImg = $('.drawer__media img', drawer);
-    const dGhost = $('.drawer__ghost', drawer);
     const dCount = $('.drawer__count', drawer);
     const dName = $('.drawer__name', drawer);
     const dNick = $('.drawer__nick', drawer);
@@ -762,7 +761,6 @@
         setTimeout(apply, 220);
       } else apply();
       const name = card.dataset.name;
-      dGhost.textContent = name;
       dName.textContent = name;
       dNick.textContent = card.dataset.nick || '';
       dNick.hidden = !card.dataset.nick;
