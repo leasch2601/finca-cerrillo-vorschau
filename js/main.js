@@ -552,7 +552,7 @@
   const marquees = $$('[data-marquee]').map((m) => {
     const track = $('.marquee__track', m);
     track.innerHTML += track.innerHTML;
-    const o = { track, x: 0, w: 0, dir: m.dataset.marquee === 'right' ? 1 : -1, base: parseFloat(m.dataset.speed || '0.55'), visible: false };
+    const o = { track, x: 0, w: 0, dir: m.dataset.marquee === 'right' ? 1 : -1, base: parseFloat(m.dataset.pace || '0.55'), visible: false };
     new IntersectionObserver(([e]) => (o.visible = e.isIntersecting)).observe(m);
     return o;
   });

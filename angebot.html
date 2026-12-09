@@ -15,9 +15,9 @@
   <meta property="og:description" content="Ausritte, Dressurunterricht und Wohlfühl-Unterkunft an der Costa de la Luz.">
   <meta property="og:image" content="assets/img/beach-golden.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=4">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </head>
 <body id="top" class="calm">
 <!--@sprite-->
@@ -68,8 +68,8 @@
       <div class="page-hero__row">
         <p class="lead" data-reveal>Ausritte entlang der Costa de la Luz, Dressur auf gut ausgebildeten spanischen Pferden und Momente zum Durchatmen.</p>
         <div class="body-text" data-reveal style="--d:.1s">
-          <p>Auf unserer kleinen familiären Finca bieten wir dir all das, was das Pferdeherz begehrt – und ein Wohlfühlambiente, um dem Stress des Alltags zu entfliehen.</p>
-          <p class="muted small">Auf Anfrage und bei freien Kapazitäten bieten wir Ausritte und Dressurstunden auch für ambitionierte Reiterinnen und Reiter an, die nicht direkt Gäste auf der Finca sind.</p>
+          <p>Auf unserer kleinen, familiären Finca findest du alles, was das Pferdeherz begehrt – in einem Wohlfühlambiente fernab vom Alltagsstress.</p>
+          <p class="muted small">Ambitionierte Reiterinnen und Reiter können auf Anfrage auch ohne Übernachtung bei uns ausreiten oder Dressurstunden nehmen – sofern Plätze frei sind.</p>
         </div>
       </div>
     </div>
@@ -176,16 +176,20 @@
         </div>
       </div>
       <div class="chapter__media">
-        <a class="media arch reveal-img" href="assets/img/room-lounge.jpg" data-lightbox="unterkunft" data-caption="Clubhouse" data-cursor="Ansehen" style="display:block;aspect-ratio:4/5">
-          <div class="media__inner" data-speed="0.08"><img decoding="async" src="assets/img/room-lounge.jpg" alt="Gemütliche Sitzecke im Clubhouse" loading="lazy"></div>
-        </a>
+        <div class="pair">
+          <a class="pair__a media arch reveal-img" href="assets/img/room-lounge.jpg" data-lightbox="unterkunft" data-caption="Clubhouse" data-cursor="Ansehen">
+            <div class="media__inner" data-speed="0.08"><img decoding="async" src="assets/img/room-lounge.jpg" alt="Gemütliche Sitzecke im Clubhouse" loading="lazy"></div>
+          </a>
+          <a class="pair__b media rounded reveal-img" href="assets/img/room-bed.jpg" data-lightbox="unterkunft" data-caption="Doppelzimmer" data-cursor="Ansehen" data-speed="-0.06" style="--d:.2s">
+            <img decoding="async" src="assets/img/room-bed.jpg" alt="Helles Doppelzimmer" loading="lazy">
+          </a>
+        </div>
       </div>
     </div>
-    <div class="gallery" data-drag data-cursor="Ziehen" aria-label="Bilder der Unterkunft">
-      <a class="gallery__item" href="assets/img/room-bed.jpg" data-lightbox="unterkunft" data-caption="Doppelzimmer"><img decoding="async" src="assets/img/room-bed.jpg" alt="Helles Doppelzimmer" loading="lazy"><figcaption>Doppelzimmer</figcaption></a>
-      <a class="gallery__item" href="assets/img/room-bath.jpg" data-lightbox="unterkunft" data-caption="Eigenes Bad"><img decoding="async" src="assets/img/room-bath.jpg" alt="Badezimmer mit Dusche" loading="lazy"><figcaption>Eigenes Bad</figcaption></a>
-      <a class="gallery__item" href="assets/img/field-sunset.jpg" data-lightbox="unterkunft" data-caption="Abendstimmung"><img decoding="async" src="assets/img/field-sunset.jpg" alt="Reiterinnen im Abendlicht" loading="lazy"><figcaption>Abendstimmung</figcaption></a>
-      <a class="gallery__item" href="assets/img/ayore-sunset.jpg" data-lightbox="unterkunft" data-caption="Rund um die Finca"><img decoding="async" src="assets/img/ayore-sunset.jpg" alt="Schimmel im Gegenlicht zwischen Pinien" loading="lazy"><figcaption>Rund um die Finca</figcaption></a>
+    <div class="gallery" aria-label="Bilder der Unterkunft">
+      <a class="gallery__item" data-cursor="Ansehen" href="assets/img/room-bath.jpg" data-lightbox="unterkunft" data-caption="Eigenes Bad"><img decoding="async" src="assets/img/room-bath.jpg" alt="Badezimmer mit Dusche" loading="lazy"><figcaption>Eigenes Bad</figcaption></a>
+      <a class="gallery__item" data-cursor="Ansehen" href="assets/img/field-sunset.jpg" data-lightbox="unterkunft" data-caption="Abendstimmung"><img decoding="async" src="assets/img/field-sunset.jpg" alt="Reiterinnen im Abendlicht" loading="lazy"><figcaption>Abendstimmung</figcaption></a>
+      <a class="gallery__item" data-cursor="Ansehen" href="assets/img/ayore-sunset.jpg" data-lightbox="unterkunft" data-caption="Rund um die Finca"><img decoding="async" src="assets/img/ayore-sunset.jpg" alt="Schimmel im Gegenlicht zwischen Pinien" loading="lazy"><figcaption>Rund um die Finca</figcaption></a>
     </div>
   </section>
 
@@ -247,7 +251,7 @@
     </div>
   </section>
 
-  <div class="marquee marquee--dark" data-marquee aria-hidden="true">
+  <div class="marquee" data-marquee data-pace="0.35" aria-hidden="true">
     <div class="marquee__track">
       <span class="marquee__item">Roche <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Conil de la Frontera</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> Cádiz <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Costa de la Luz</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span></span>
       <span class="marquee__item">Roche <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Conil de la Frontera</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> Cádiz <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span> <span class="o">Costa de la Luz</span> <span class="sun"><svg class="rays" viewBox="0 0 68.04 65.9"><use href="#sun-rays"/></svg><svg viewBox="0 0 68.04 65.9"><use href="#sun-core"/></svg></span></span>
@@ -255,7 +259,7 @@
   </div>
 
   <!-- Wochenpaket & individuell -->
-  <section class="section section--tight" id="wochenpaket">
+  <section class="section section--tight section--sand" id="wochenpaket">
     <div class="wrap">
       <p class="eyebrow eyebrow--line" data-reveal><span class="num">(06)</span> Reiturlaub buchen</p>
       <div class="package" style="margin-top:2.4rem">
@@ -280,7 +284,7 @@
             <div class="stepper-row"><label for="b-f">Mal Frühstück</label><span class="stepper"><button type="button" data-dec aria-label="weniger">−</button><input id="b-f" name="fruehstueck" type="number" value="7" min="0" max="60"><button type="button" data-inc aria-label="mehr">+</button></span></div>
             <div class="stepper-row"><label for="b-r">Reiteinheiten</label><span class="stepper"><button type="button" data-dec aria-label="weniger">−</button><input id="b-r" name="reiten" type="number" value="5" min="0" max="40"><button type="button" data-inc aria-label="mehr">+</button></span></div>
           </div>
-          <a class="btn btn--solid" href="kontakt.html#anfrage" data-builder-link><span>Mit dieser Auswahl anfragen</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
+          <a class="btn btn--dark" href="kontakt.html#anfrage" data-builder-link><span>Mit dieser Auswahl anfragen</span><svg class="ico"><use href="#i-arrow-ur"/></svg></a>
         </form>
       </div>
     </div>
