@@ -601,10 +601,12 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); -webkit-user-drag: none; user-select: none; }
 .gallery__item:hover img { transform: scale(1.05); }
 .gallery__item figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .5em 1em; border-radius: 999px; background: rgba(252, 250, 242, .88); font: 500 .64rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
-/* Desktop: die vier Bilder in einer Reihe, gleich hoch, randbuendig (16:9 = Breitenverhaeltnis von 4:3 zu 3:4 bei gleicher Hoehe) */
+/* Desktop: ein Querformat (Bad), dann drei Hochformate, alle gleich hoch und randbuendig
+   (16:9 = Breitenverhaeltnis von 4:3 zu 3:4 bei gleicher Hoehe) */
 @media (min-width: 901px) {
-  .gallery { display: grid; grid-template-columns: 16fr 9fr 16fr 9fr; overflow: visible; scroll-snap-type: none; cursor: auto; }
+  .gallery { display: grid; grid-template-columns: 16fr 9fr 9fr 9fr; overflow: visible; scroll-snap-type: none; cursor: auto; }
   .gallery__item, .gallery__item:nth-child(even) { width: auto; }
+  .gallery__item:nth-child(n+2) { aspect-ratio: 3 / 4; }
 }
 
 /* Anlage-Liste */
