@@ -252,7 +252,7 @@
   function heroMeasure() {
     if (!H) return;
     H.top = absTop(hero);
-    H.dist = Math.max(1, hero.offsetHeight - vh);
+    H.dist = Math.max(1, hero.offsetHeight - H.sticky.offsetHeight);
     H.W = H.sticky.clientWidth;
     H.Hh = H.sticky.clientHeight;
     // Abstand jedes Wortes zur Bildschirmmitte (bestimmt, wohin es ausweicht)
@@ -397,6 +397,64 @@
       if (h.fill) h.fill.style.transform = `scaleX(${p.toFixed(4)})`;
     });
   }
+
+  /* Am Handy ist die Pferde-Strecke eine Wischleiste. Damit man sieht, dass es zur Seite
+     weitergeht, rückt sie von selbst Karte für Karte weiter, solange sie im Bild ist.
+     Wischt jemand selbst, hört das auf. Der Strich unten zeigt, wie weit man ist. */
+  hscrolls.forEach((h) => {
+    const tr = h.track;
+    const max = () => tr.scrollWidth - tr.clientWidth;
+    let touching = false;
+    let mine = false;
+    let seen = false;
+    let timer = 0;
+    tr.addEventListener('scroll', () => {
+      if (vw > 900) return;
+      if (h.fill) h.fill.style.transform = `scaleX(${clamp(tr.scrollLeft / Math.max(1, max())).toFixed(4)})`;
+      // bewegt sich die Leiste, während ein Finger darauf liegt, wischt jemand selbst
+      if (touching) {
+        mine = true;
+        clearTimeout(timer);
+      }
+    }, { passive: true });
+    tr.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        mine = true;
+        clearTimeout(timer);
+      }
+    }, { passive: true });
+    if (reduce) return;
+    const next = () => {
+      timer = 0;
+      if (mine || !seen || vw > 900) return;
+      const m = max();
+      if (m <= 0) return;
+      const x = tr.scrollLeft;
+      const pad = parseFloat(getComputedStyle(tr).scrollPaddingLeft) || 0;
+      const base = tr.getBoundingClientRect().left - x;
+      const stops = [...tr.children].map((c) => Math.min(m, c.getBoundingClientRect().left - base - pad));
+      const to = x >= m - 2 ? 0 : (stops.find((s) => s > x + 2) ?? m);
+      tr.scrollTo({ left: to, behavior: 'smooth' });
+      timer = setTimeout(next, to === 0 ? 3800 : 2600);
+    };
+    // Fasst jemand die Leiste an, wartet sie; lässt er los, ohne zu wischen, läuft sie weiter
+    tr.addEventListener('touchstart', () => {
+      touching = true;
+      clearTimeout(timer);
+    }, { passive: true });
+    const release = () => {
+      touching = false;
+      clearTimeout(timer);
+      if (!mine && seen) timer = setTimeout(next, 2600);
+    };
+    tr.addEventListener('touchend', release, { passive: true });
+    tr.addEventListener('touchcancel', release, { passive: true });
+    new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      clearTimeout(timer);
+      if (seen && !mine) timer = setTimeout(next, 1400);
+    }, { threshold: 0.6 }).observe(tr);
+  });
 
   /* ---------- Parallax ---------- */
   const parallax = $$('[data-speed]').map((el) => ({ el, speed: parseFloat(el.dataset.speed), top: 0, h: 0, inner: el.classList.contains('media__inner') }));
@@ -927,7 +985,17 @@
     clearTimeout(rt);
     rt = setTimeout(measureAll, 120);
   };
-  addEventListener('resize', remeasure);
+  /* Am Handy blendet der Browser beim Scrollen seine Leiste ein und aus. Das ändert nur die
+     Höhe um ein paar Dutzend Pixel – dann nicht neu messen, sonst springen Hero-Bogen und Bilder. */
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  let lastW = innerWidth;
+  let lastH = innerHeight;
+  addEventListener('resize', () => {
+    if (coarse && innerWidth === lastW && Math.abs(innerHeight - lastH) < 180) return;
+    lastW = innerWidth;
+    lastH = innerHeight;
+    remeasure();
+  });
   addEventListener('load', remeasure);
   document.fonts && document.fonts.ready.then(remeasure);
   if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(body);
