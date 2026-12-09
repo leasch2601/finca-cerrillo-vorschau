@@ -450,7 +450,7 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 
 /* ---------- Zitat ---------- */
 .quote { text-align: center; }
-.quote--early { display: none; }
+.offers__more { display: none; }
 .quote .sun { width: clamp(56px, 5vw, 84px); margin: 0 auto clamp(24px, 3vw, 44px); }
 .quote blockquote { max-width: 22ch; margin-inline: auto; font: 300 italic clamp(2.2rem, 4vw, 4.6rem)/1.06 var(--serif); letter-spacing: -.035em; }
 .quote blockquote .mark { color: var(--red); }
@@ -594,7 +594,6 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 /* Galerie zum Ziehen */
 .gallery { display: flex; gap: var(--gutter); overflow-x: auto; padding-inline: var(--pad); scroll-padding-inline: var(--pad); scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; margin-top: clamp(40px, 4.4vw, 72px); }
 .gallery::-webkit-scrollbar { display: none; }
-@media (min-width: 901px) { .gallery { justify-content: center; justify-content: safe center; cursor: auto; } }
 .gallery.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .gallery.is-dragging a { pointer-events: none; }
 .gallery__item { flex: none; scroll-snap-align: start; width: clamp(240px, 27vw, 500px); aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; position: relative; }
@@ -602,6 +601,11 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); -webkit-user-drag: none; user-select: none; }
 .gallery__item:hover img { transform: scale(1.05); }
 .gallery__item figcaption { position: absolute; left: 1rem; bottom: 1rem; padding: .5em 1em; border-radius: 999px; background: rgba(252, 250, 242, .88); font: 500 .64rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+/* Desktop: die vier Bilder in einer Reihe, gleich hoch, randbuendig (16:9 = Breitenverhaeltnis von 4:3 zu 3:4 bei gleicher Hoehe) */
+@media (min-width: 901px) {
+  .gallery { display: grid; grid-template-columns: 16fr 9fr 16fr 9fr; overflow: visible; scroll-snap-type: none; cursor: auto; }
+  .gallery__item, .gallery__item:nth-child(even) { width: auto; }
+}
 
 /* Anlage-Liste */
 
@@ -955,8 +959,13 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
   .team { grid-template-columns: 1fr; }
   /* Startseite: das Foto-Laufband zwischen „Über uns“ und „Angebot“ unterbrach am Handy den Lesefluss */
   .marquee--photo { display: none; }
-  .quote--early { display: block; padding-block: 88px; }
-  .quote--late { display: none; }
+  /* Angebot am Handy auf Sand: der Farbwechsel zeigt das neue Kapitel, ohne den Lesefluss zu unterbrechen */
+  .offers { background: var(--sand); }
+  .offers__head { margin-bottom: 32px; }
+  .offers__head .btn { display: none; }
+  .offers__more { display: flex; justify-content: center; margin-top: 36px; }
+  .quote { padding-block: 120px; }
+  .gallery__item--desk { display: none; }
   /* Unterkunft-Galerie: Raster statt Wischleiste, damit alle Bilder sichtbar sind */
   .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; scroll-snap-type: none; cursor: auto; }
   .gallery__item, .gallery__item:nth-child(even) { width: auto; aspect-ratio: 4 / 5; }
