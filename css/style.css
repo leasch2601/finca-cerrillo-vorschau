@@ -515,6 +515,9 @@ html:not(.js) .hero__media video { width: 100%; height: 100%; }
 
 /* ---------- Unterseiten: Kopf ---------- */
 .page-hero { padding-top: calc(var(--header-h) + clamp(40px, 7vw, 120px)); }
+/* Angebot: Ueberschrift naeher an die Kopfzeile, damit vom Bild darunter mehr zu sehen ist */
+.page-hero--tight { padding-top: calc(var(--header-h) + clamp(24px, 2.8vw, 48px)); }
+.page-hero--tight .page-hero__row { margin-top: clamp(20px, 2.2vw, 36px); }
 .page-hero__title { font: 300 clamp(2.6rem, 6vw, 6.6rem)/.9 var(--serif); letter-spacing: -.058em; }
 .page-hero__title em { font-style: italic; color: var(--red); }
 .page-hero__row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: start; margin-top: clamp(28px, 3.4vw, 56px); padding-top: clamp(20px, 2vw, 32px); border-top: 1px solid var(--line); }
